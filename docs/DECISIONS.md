@@ -2,6 +2,13 @@
 
 ADR style. Add newest at the top. Every new dependency needs an entry.
 
+## ADR-0003: Give the Claude workflow write permissions
+- **Date:** 2026-12-14
+- **Status:** Accepted
+- **Context:** In the first todo-pilot run, @claude built the change but its push failed with 403 because the workflow token was read-only.
+- **Decision:** The Claude job gets contents, pull-requests and issues write so the builder can push branches and open PRs. It still runs only for OWNER, MEMBER or COLLABORATOR mentions, and merging stays human-only (Nori reviews, Anthony approves go-live).
+- **Consequences:** Builders can push branches but are still barred from pushing to or merging main by AGENTS.md and process.
+
 ## ADR-0002: Run the gitleaks binary instead of the gitleaks action
 - **Date:** 2026-12-14
 - **Status:** Accepted
