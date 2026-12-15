@@ -40,3 +40,5 @@ jobs:
             actions: read
           claude_args: |
             --max-turns 40
+            --allowedTools "Bash(gh pr create:*)"
+            --append-system-prompt "When you implement a change for an issue, after pushing your branch, open one pull request yourself with gh pr create. Its description must reference the issue (for example 'Closes #N'). Never merge a pull request and never push to main."
