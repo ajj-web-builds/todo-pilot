@@ -140,3 +140,27 @@ test("AC-13: tasks persist after reload; corrupt data falls back to empty", asyn
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   await expect(page.getByText("No tasks to show.")).toBeVisible();
 });
+
+test("AC-13: reload never writes an empty list over saved tasks", async ({ page }) => {
+  await add(page, "Saved task");
+  const readTasks = () => page.evaluate(() => localStorage.getItem("todo-pilot:v1"));
+  await expect.poll(readTasks).toContain("Saved task");
+  const saved = await readTasks();
+
+  // Observe even transient writes that a later save could hide.
+  await page.addInitScript(() => {
+    const writes: string[] = [];
+    Object.assign(window, { taskWrites: writes });
+    const setItem = Storage.prototype.setItem;
+    Storage.prototype.setItem = function (key, value) {
+      if (this === localStorage && key === "todo-pilot:v1") writes.push(value);
+      setItem.call(this, key, value);
+    };
+  });
+
+  await page.reload();
+  await expect(page.getByRole("checkbox", { name: "Saved task" })).toBeVisible();
+  const writes = await page.evaluate(() => (window as typeof window & { taskWrites: string[] }).taskWrites);
+  expect(writes.length).toBeGreaterThan(0);
+  for (const write of writes) expect(write).toBe(saved);
+});
