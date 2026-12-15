@@ -16,7 +16,7 @@ Every item is testable, has an ID, and links to the test that proves it. A PR is
 | AC-10 | (unit) A date-only deadline is due until the end of that local day; a past deadline is overdue; today's deadline is due today; completed tasks are neither. | P-8 | tests/unit/tasks.test.ts |
 | AC-11 | Overdue and due-today tasks show a text label in addition to color; completed tasks are not highlighted. | P-8 | tests/e2e/todo.spec.ts |
 | AC-12 | Filters All, Active, Completed show the right tasks and indicate the selected filter. | P-9 | tests/e2e/todo.spec.ts, tests/unit/tasks.test.ts |
-| AC-13 | Tasks, deadlines and completion state persist after reload; corrupt stored data falls back to an empty list without crashing. | P-10 | tests/e2e/todo.spec.ts, tests/unit/tasks.test.ts |
+| AC-13 | Tasks, deadlines and completion state persist after reload without an intermediate empty write; corrupt stored data falls back to an empty list without crashing. | P-10 | tests/e2e/todo.spec.ts, tests/unit/tasks.test.ts |
 
 ## Always-on quality gates (enforced by CI)
 - Lint, typecheck, unit tests and build pass.
