@@ -3,6 +3,7 @@
 All notable changes. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Add an entry in every PR.
 
 ## [Unreleased]
+- Test: Codex trigger check (do not merge).
 
 ### Fixed
 - Added a regression test for temporary empty writes while restoring saved tasks (#6).
