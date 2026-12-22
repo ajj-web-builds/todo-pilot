@@ -37,9 +37,14 @@ GitHub secret for the build agents: `CLAUDE_CODE_OAUTH_TOKEN` (Claude Code workf
 ## Incident response
 1. Roll back (above). 2. Open a Bug issue with severity. 3. Fix forward with a failing test first. 4. Record cause and prevention in docs/DECISIONS.md.
 
-## Plan limits (GitHub Free organization)
-- Branch protection and rulesets are not available on private repos on the free plan, so GitHub does not enforce the main-branch rules. They are enforced by process: builders never push to main (AGENTS.md), Nori merges only after CI is green and the review checklist passes, and Anthony approves go-live. Upgrading the organization to GitHub Team turns on real enforcement: require checks quality, e2e, lighthouse, audit, secrets plus 1 approving review, no force pushes or deletions.
-- Secret scanning, push protection and CodeQL on private repos need GitHub Advanced Security. The CI "secrets" job (gitleaks) covers secrets, and codeql.yml runs only on public repos.
+## Branch protection (public pilot)
+- In `ajj-web-builds/todo-pilot`, changes to `main` require a pull request and six GitHub Actions checks: `quality`, `e2e`, `lighthouse`, `audit`, `secrets`, and `codeql`.
+- Administrator bypass is disabled. Protected-branch updates are restricted: `ajjimenez12` is authorized and the Hermes App is excluded. Force pushes and branch deletion are disabled. Builders must not push to `main` or merge their own PRs.
+- GitHub does not require an approving review for this pilot. Independent AI review of the exact PR head is still required by process; record the verdict and repeat review if the head changes. Nori follows the existing review and merge checklist, and Anthony approves go-live.
+
+## Plan limits (private repositories using this template)
+- This public pilot's protection does not carry over to a private copy. GitHub Free organizations cannot enforce branch protection or branch rulesets on private repositories. Follow the team process until the organization has a plan that supports those controls (GitHub Team or Enterprise Cloud) and configures them for that repository.
+- Check the private repository's eligibility for GitHub secret scanning, push protection, and code scanning separately. The `secrets` CI job uses gitleaks; this template's `codeql.yml` job runs only on public repositories.
 
 ## Build agents
 - **Claude Code:** comment "@claude <task>" on an issue or PR. Needs secret CLAUDE_CODE_OAUTH_TOKEN and the Claude GitHub app.
